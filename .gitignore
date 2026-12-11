@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+venv/
+static/uploads/
+static/results/
+static/graphs/

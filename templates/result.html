@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Результат обработки</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}">
+</head>
+<body>
+    <h1>Результат обработки</h1>
+
+    <p>Направление креста: {{ direction_name }}</p>
+    <p>Цвет креста: {{ color }}</p>
+
+    <table>
+        <tr>
+            <th>Исходное изображение</th>
+            <th>Изображение с крестом</th>
+        </tr>
+        <tr>
+            <td><img src="{{ original_image }}" alt="Исходное изображение"></td>
+            <td><img src="{{ result_image }}" alt="Изображение с крестом"></td>
+        </tr>
+    </table>
+
+    <h2>Графики распределения цветов</h2>
+
+    <table>
+        <tr>
+            <th>Исходное изображение</th>
+            <th>Новое изображение</th>
+        </tr>
+        <tr>
+            <td><img src="{{ original_graph }}" alt="График исходного изображения"></td>
+            <td><img src="{{ result_graph }}" alt="График нового изображения"></td>
+        </tr>
+    </table>
+
+    <p><a href="{{ url_for('index') }}">Вернуться к форме</a></p>
+</body>
+</html>

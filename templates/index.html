@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа № 3</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}">
+</head>
+<body>
+    <h1>Лабораторная работа № 3. Вариант 10</h1>
+
+    <p>Программа добавляет вертикальный или горизонтальный крест на изображение.</p>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form action="{{ url_for('process_image') }}" method="post" enctype="multipart/form-data">
+        <fieldset>
+            <legend>Изображение</legend>
+            <p><input type="file" name="image" accept="image/png,image/jpeg,image/webp" required></p>
+        </fieldset>
+
+        <fieldset>
+            <legend>Направление креста</legend>
+            <p>
+                <label>
+                    <input type="radio" name="orientation" value="vertical" checked>
+                    Вертикальный
+                </label>
+            </p>
+            <p>
+                <label>
+                    <input type="radio" name="orientation" value="horizontal">
+                    Горизонтальный
+                </label>
+            </p>
+        </fieldset>
+
+        <fieldset>
+            <legend>Цвет креста</legend>
+            <input type="color" name="color" value="#ff0000">
+        </fieldset>
+
+        <fieldset>
+            <legend>Проверка</legend>
+            <label for="captcha_answer">Решите пример: {{ captcha_question }}</label>
+            <input type="number" id="captcha_answer" name="captcha_answer" required>
+        </fieldset>
+
+        <p><button type="submit">Обработать изображение</button></p>
+    </form>
+</body>
+</html>
